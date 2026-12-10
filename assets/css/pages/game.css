@@ -1,0 +1,20 @@
+#grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 80px);
+  gap: 6px;
+  justify-content: center;
+}
+
+.box {
+  width: 80px;
+  height: 80px;
+  background-color: #222;
+  border: 2px solid #000;
+  border-radius: 4px;
+  font-size: 2rem;
+  color: #eee;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

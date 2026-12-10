@@ -35,3 +35,44 @@ function badLetter(box) {
 
 // const cases3 = document.getElementById("box-0-2");
 // badLetter(cases3);
+
+let currentRow = 0;
+let currentColumn = 0;
+
+document.addEventListener("keydown", (event) => {
+  const key = event.key;
+
+  if (/^[a-zA-Z]$/.test(key)) {
+    addLetter(key);
+  } else if (key === "Backspace") {
+    removeLetter();
+  } else if (key === "Enter") {
+    console.log(getCurrentWord()); // temporaire, pour tester
+  } else if (key === " ") {
+    for (let index = currentColumn; index > 0; index--) {
+      removeLetter();
+    }
+  }
+});
+
+function addLetter(letter) {
+  if (currentColumn >= secretWord.length) return; // ligne pleine
+  const box = document.getElementById(`box-${currentRow}-${currentColumn}`);
+  box.textContent = letter.toUpperCase();
+  currentColumn++;
+}
+
+function removeLetter() {
+  if (currentColumn === 0) return; // rien à effacer
+  currentColumn--;
+  const box = document.getElementById(`box-${currentRow}-${currentColumn}`);
+  box.textContent = "";
+}
+
+function getCurrentWord() {
+  let word = "";
+  for (let column = 0; column < secretWord.length; column++) {
+    word += document.getElementById(`box-${currentRow}-${column}`).textContent;
+  }
+  return word;
+}
