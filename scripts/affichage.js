@@ -49,6 +49,7 @@ document.addEventListener("keydown", (event) => {
   } else if (key === "Enter") {
     console.log(getCurrentWord()); // temporaire, pour tester
   } else if (key === " ") {
+    event.preventDefault();
     for (let index = currentColumn; index > 0; index--) {
       removeLetter();
     }
