@@ -95,16 +95,15 @@ function validateWord() {
     else badLetter(box);
   }
 
-  if (victory(guess, secretWord)) {
-    document.getElementById("#title").textContent = "Victoire !";
-    gameOver = true;
-  }
-
   currentRow++;
   currentColumn = 0;
-
-  if (currentRow === life - 1) {
-    document.getElementById("#title").textContent = "Défaite ...";
+  if (victory(guess, secretWord)) {
+    document.getElementById("title").textContent = "Victoire !";
     gameOver = true;
+  } else if (currentRow === life) {
+    document.getElementById("title").textContent = "Défaite ...";
+    gameOver = true;
+    document.getElementById("secretWord").textContent =
+      "le mot était : " + secretWord;
   }
 }

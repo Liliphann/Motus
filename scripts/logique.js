@@ -24,7 +24,7 @@ function checkWord(guess, secret) {
 }
 
 function victory(guess, secret) {
-  if (guess == secret) {
+  if (guess === secret) {
     return true;
   }
   return false;
