@@ -47,7 +47,7 @@ document.addEventListener("keydown", (event) => {
   } else if (key === "Backspace") {
     removeLetter();
   } else if (key === "Enter") {
-    console.log(getCurrentWord()); // temporaire, pour tester
+    validateWord(); // temporaire, pour tester
   } else if (key === " ") {
     event.preventDefault();
     for (let index = currentColumn; index > 0; index--) {
@@ -76,4 +76,21 @@ function getCurrentWord() {
     word += document.getElementById(`box-${currentRow}-${column}`).textContent;
   }
   return word;
+}
+
+function validateWord() {
+  if (currentColumn < secretWord.length) return; // ligne incomplète
+
+  const guess = getCurrentWord();
+  const result = checkWord(guess, secretWord);
+
+  for (let column = 0; column < secretWord.length; column++) {
+    const box = document.getElementById(`box-${currentRow}-${column}`);
+    if (result[column] === "good") goodLetter(box);
+    else if (result[column] === "half") halfGoodLetter(box);
+    else badLetter(box);
+  }
+
+  currentRow++;
+  currentColumn = 0;
 }
