@@ -38,8 +38,12 @@ function badLetter(box) {
 
 let currentRow = 0;
 let currentColumn = 0;
+let gameOver = false;
 
 document.addEventListener("keydown", (event) => {
+  if (gameOver === true) {
+    return;
+  }
   const key = event.key;
 
   if (/^[a-zA-Z]$/.test(key)) {
@@ -91,6 +95,16 @@ function validateWord() {
     else badLetter(box);
   }
 
+  if (victory(guess, secretWord)) {
+    document.getElementById("#title").textContent = "Victoire !";
+    gameOver = true;
+  }
+
   currentRow++;
   currentColumn = 0;
+
+  if (currentRow === life - 1) {
+    document.getElementById("#title").textContent = "Défaite ...";
+    gameOver = true;
+  }
 }

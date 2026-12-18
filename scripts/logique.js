@@ -22,3 +22,10 @@ function checkWord(guess, secret) {
 
   return result;
 }
+
+function victory(guess, secret) {
+  if (guess == secret) {
+    return true;
+  }
+  return false;
+}
