@@ -1,0 +1,8 @@
+#play {
+  text-decoration: none;
+  background-color: var(--green);
+  padding: 8px;
+  font-size: 1.75rem;
+  border-radius: 10px;
+  box-shadow: 0 0 9px 4px var(--shadow-color);
+}

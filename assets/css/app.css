@@ -1,13 +1,23 @@
+:root {
+  --background-color: #111;
+  --font-color: #eee;
+  --green: #00cc00;
+  --shadow-color: rgba(225, 225, 225, 0.4);
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  color: #eee;
+  color: var(--font-color);
   font-size: 24px;
 }
 
 body {
-  background: #111;
+  background: var(--background-color);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 header {
@@ -23,7 +33,10 @@ header h1 {
 }
 
 main {
-  padding: 20px;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 footer {
